@@ -1,6 +1,19 @@
-let currentSession = null;
+// --- 1. ADD YOUR TELEGRAM INFO HERE ---
+const myToken = "8629265769:AAEOEzwVNJfj_aZMxOHntSvb7f4oD-5zJ64"; // From BotFather
+const myGroup = "-1003721521415";    // Starts with -100
 
+let currentSession = null;
 let attendance = JSON.parse(localStorage.getItem("attendance")) || [];
+
+// --- 2. NEW TELEGRAM FUNCTION ---
+async function notifyTelegram(message) {
+  const url = `https://api.telegram.org/bot${myToken}/sendMessage?chat_id=${myGroup}&text=${encodeURIComponent(message)}&parse_mode=Markdown`;
+  try {
+    await fetch(url);
+  } catch (e) {
+    console.error("Telegram error:", e);
+  }
+}
 
 function saveData() {
   localStorage.setItem("attendance", JSON.stringify(attendance));
@@ -8,14 +21,11 @@ function saveData() {
 
 function renderTable() {
   const table = document.getElementById("attendanceTable");
-
   if (!table) return;
-
   table.innerHTML = "";
 
   attendance.forEach(entry => {
     const row = document.createElement("tr");
-
     row.innerHTML = `
       <td>${entry.name}</td>
       <td>${entry.join}</td>
@@ -23,9 +33,11 @@ function renderTable() {
       <td>${entry.duration || "-"}</td>
       <td>${entry.status || "-"}</td>
     `;
-
     table.appendChild(row);
   });
+  
+  // Update the visual list of people currently in chat
+  renderActiveStudents(); 
 }
 
 function joinClass() {
@@ -36,7 +48,6 @@ function joinClass() {
     return;
   }
 
-  // 🚫 Prevent duplicate active session
   const alreadyActive = attendance.find(
     entry => entry.name === name && !entry.leave
   );
@@ -55,6 +66,9 @@ function joinClass() {
   };
 
   attendance.push(currentSession);
+
+  // --- 3. TELEGRAM JOIN NOTIFICATION ---
+  notifyTelegram(`✅ *${name}* has joined the class!`);
 
   saveData();
   renderTable();
@@ -75,17 +89,17 @@ function leaveClass() {
   currentSession.leave = now.toLocaleTimeString();
   currentSession.duration = `${minutes} min ${seconds} sec`;
 
-  // ✅ 10 minutes rule
   currentSession.status =
     durationSec >= 600 ? "Present ✅" : "Absent ❌";
 
-  currentSession = null;
+  // --- 4. TELEGRAM LEAVE NOTIFICATION ---
+  notifyTelegram(`❌ *${currentSession.name}* has left. (Duration: ${currentSession.duration})`);
 
+  currentSession = null;
   saveData();
   renderTable();
 }
 
-// 🧹 Clear all data
 function clearData() {
   if (confirm("Delete all records?")) {
     localStorage.removeItem("attendance");
@@ -94,40 +108,36 @@ function clearData() {
   }
 }
 
-// 📊 Export CSV
 function exportData() {
   let csv = "Name,Join,Leave,Duration,Status\n";
-
   attendance.forEach(entry => {
     csv += `${entry.name},${entry.join},${entry.leave || "-"},${entry.duration || "-"},${entry.status || "-"}\n`;
   });
 
   const blob = new Blob([csv], { type: "text/csv" });
   const url = URL.createObjectURL(blob);
-
   const a = document.createElement("a");
   a.href = url;
   a.download = "attendance.csv";
   a.click();
 }
 
-// Run on load
-window.onload = function () {
-  renderTable();
-};
 function renderActiveStudents() {
   const activeDiv = document.getElementById("activeList");
   if (!activeDiv) return;
 
-  activeDiv.innerHTML = ""; // Clear the old list
+  activeDiv.innerHTML = ""; 
 
-  // Filter: Only get students who joined but haven't left
   const activeStudents = attendance.filter(entry => !entry.leave);
 
   activeStudents.forEach(student => {
     const badge = document.createElement("span");
-    badge.className = "active-badge"; // We can style this later
+    badge.className = "active-badge"; 
     badge.innerText = `👤 ${student.name}`;
     activeDiv.appendChild(badge);
   });
 }
+
+window.onload = function () {
+  renderTable();
+};
