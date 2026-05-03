@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System</title>
+    <!-- 1. LINK YOUR CSS HERE -->
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+<div class="main-container">
+    <!-- Left Side: User Input & Live List -->
+    <div class="sidebar">
+        <h2>Smart Attendance</h2>
+        <div class="input-group">
+            <input type="text" id="name" placeholder="Enter your name">
+            <div class="action-buttons">
+                <button onclick="joinClass()" class="btn-join">Join</button>
+                <button onclick="leaveClass()" class="btn-leave">Leave</button>
+            </div>
+        </div>
+
+        <div id="activeContainer">
+            <h3>🟢 Currently in Voice Chat</h3>
+            <div id="activeList"></div>
+        </div>
+
+        <div class="admin-controls">
+            <button onclick="exportData()" class="btn-export">📊 Export to Excel</button>
+            <button onclick="clearData()" class="btn-clear">🧹 Clear All</button>
+        </div>
+    </div>
+
+    <!-- Right Side: The Table -->
+    <div class="content">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Join</th>
+                    <th>Leave</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+        </table>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+:root {
+    --primary: #2ecc71;
+    --danger: #e74c3c;
+    --info: #3498db;
+    --dark: #2c3e50;
+    --bg: #f0f2f5;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: 350px 1fr; /* Sidebar is 350px, Table takes rest */
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+h2 { color: var(--dark); text-align: center; margin-bottom: 25px; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+button:active { transform: scale(0.98); }
+
+.btn-join { background: var(--primary); color: white; }
+.btn-leave { background: var(--danger); color: white; }
+.btn-export { background: var(--info); color: white; width: 100%; margin-top: 20px; }
+.btn-clear { background: #95a5a6; color: white; width: 100%; margin-top: 10px; }
+
+/* Live List */
+#activeContainer {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f8fbff;
+    border-radius: 10px;
+    border: 1px solid #d6eaff;
+}
+
+#activeList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.active-name {
+    background: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Table Styling */
+.content {
+    background: white;
+    padding: 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: var(--dark);
+}
+
+tr:hover { background-color: #f9f9f9; }
